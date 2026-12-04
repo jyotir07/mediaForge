@@ -56,6 +56,8 @@ async def get_export_file(
     if artifact is None:
         raise HTTPException(409, "export is not ready")
     storage: Storage = request.app.state.storage
+    if not storage.exists(artifact.storage_key):
+        raise HTTPException(404, "export file missing")
     # FileResponse answers Range requests, which browsers need to seek within a <video>.
     return FileResponse(
         storage.path(artifact.storage_key),

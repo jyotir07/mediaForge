@@ -29,6 +29,14 @@ async def test_artifact_file_is_served_with_its_mime_type(settings, client_facto
     assert missing.status_code == 404
 
 
+async def test_artifact_with_missing_file_is_404(settings, client_factory, session_factory, storage):
+    _, artifact = await _media_with_artifact(session_factory, storage)
+    storage.delete(artifact.storage_key)
+    async with client_factory(settings) as client:
+        resp = await client.get(f"/artifacts/{artifact.id}/file")
+    assert resp.status_code == 404
+
+
 async def test_edit_plan_exposes_decisions(settings, client_factory, session_factory, storage):
     media, _ = await _media_with_artifact(session_factory, storage)
     decision = {"start": 0.0, "end": 5.0, "verdict": "VALID", "verdict_source": "jev", "value": "HIGH_VALUE"}

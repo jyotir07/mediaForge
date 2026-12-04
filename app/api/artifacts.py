@@ -30,6 +30,8 @@ async def get_artifact_file(
     if artifact is None:
         raise HTTPException(404, "artifact not found")
     storage: Storage = request.app.state.storage
+    if not storage.exists(artifact.storage_key):
+        raise HTTPException(404, "artifact file missing")
     return FileResponse(storage.path(artifact.storage_key), media_type=artifact.mime_type)
 
 

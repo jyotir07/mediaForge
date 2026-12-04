@@ -59,6 +59,8 @@ services:
   worker:
     <<: *app
     command: ["python", "-m", "app.workers.runner"]
+    # SIGTERM lets the worker finish its current job; Docker's default 10s would kill most encodes mid-run.
+    stop_grace_period: 2m
     depends_on:
       postgres:
         condition: service_healthy

@@ -184,6 +184,10 @@ async def test_export_endpoints_and_range_playback(
         full = await client.get(ready["download_url"])
         part = await client.get(ready["download_url"], headers={"Range": "bytes=0-99"})
         missing = await client.get(f"/exports/{uuid.uuid4()}")
+        async with session_factory() as s:
+            artifact = await s.get(Artifact, (await s.get(Export, export.id)).artifact_id)
+        storage.delete(artifact.storage_key)
+        gone = await client.get(ready["download_url"])
 
     assert pending["status"] == "QUEUED"
     assert pending["download_url"] is None
@@ -194,3 +198,4 @@ async def test_export_endpoints_and_range_playback(
     assert part.status_code == 206
     assert len(part.content) == 100
     assert missing.status_code == 404
+    assert gone.status_code == 404

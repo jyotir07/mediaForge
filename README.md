@@ -83,8 +83,10 @@ Requirements: Docker with Compose.
 ```bash
 cp .env.example .env        # add ANTHROPIC_API_KEY and JEVMODEL_API_KEY
 docker compose up -d --build
-open http://localhost:8000  # minimal UI: upload → proxy → analyze → edit → watch progress → play export
 ```
+
+Then open http://localhost:8000 in a browser for the minimal UI: upload → proxy → analyze → edit → watch
+progress → play export.
 
 | Variable | Default | Purpose |
 |---|---|---|
